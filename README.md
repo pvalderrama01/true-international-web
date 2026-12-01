@@ -35,6 +35,5 @@ Sitio estático en español e inglés para True International. Se publica en Net
 - Número de registro ITAR y su vigencia.
 - Número de NVOCC ante la FMC y condiciones del seguro de carga.
 - Que DGM está de acuerdo con que se le nombre como aliado.
-- Redacción de la experiencia de Paulo Valderrama (Panalpina, proyectos portuarios y ferroviarios, Antonov).
-- Dirección de la oficina de Miami (hoy la web solo dice "Miami, Florida").
+- Número de suite de la oficina de Miami (la web muestra 6705 NW 36th Street, Miami, FL 33166).
 - Que la oficina de Argentina es en Buenos Aires.

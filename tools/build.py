@@ -54,8 +54,10 @@ def jsonld(t):
         "telephone": "+1-786-531-0202",
         "address": {
             "@type": "PostalAddress",
+            "streetAddress": "6705 NW 36th Street",
             "addressLocality": "Miami",
             "addressRegion": "FL",
+            "postalCode": "33166",
             "addressCountry": "US",
         },
         "location": [
