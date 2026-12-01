@@ -1,0 +1,24 @@
+# True International
+
+> International logistics and procurement company headquartered in Miami. We buy at origin for our clients, ship by air, sea and land, clear customs, warehouse and deliver door to door. Commercial and industrial cargo only: pallets, containers and project cargo, no parcels.
+
+## Services
+
+- Procurement at origin: Spare parts and machinery (USA and China); Construction (Global); Timber and boards (Latvia); Electronics (China); Textiles and apparel (Southeast Asia); Fruit and food (Latin America).
+- Air freight, including charters with Antonov aircraft for oversized cargo.
+- Ocean freight as an NVOCC (full and consolidated containers) and project cargo.
+- Land freight (full and less-than-truckload) and rail coordination.
+- Customs clearance, in-transit warehousing and cargo insurance.
+- Special cargo: dangerous goods (IATA, IMDG, 49 CFR, in alliance with DGM), ITAR-regulated cargo and project cargo.
+
+## Locations
+
+- Offices: Miami, Madrid, Riga, Santiago, Buenos Aires. Miami is the headquarters.
+- Agents: Shanghai, Bangkok.
+
+## Contact
+
+- Email: pvalderrama@trueinternational.us
+- Phone: +1 (786) 531-0202
+- Website in Spanish: https://true-international.netlify.app/
+- Website in English: https://true-international.netlify.app/en/

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="{{ t.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.meta_title }}</title>
+<meta name="description" content="{{ t.meta_description }}">
+<link rel="canonical" href="{{ base }}{{ t.path }}">
+<link rel="alternate" hreflang="es" href="{{ base }}/">
+<link rel="alternate" hreflang="en" href="{{ base }}/en/">
+<link rel="alternate" hreflang="x-default" href="{{ base }}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="True International">
+<meta property="og:title" content="{{ t.meta_title }}">
+<meta property="og:description" content="{{ t.meta_description }}">
+<meta property="og:url" content="{{ base }}{{ t.path }}">
+<meta property="og:image" content="{{ base }}/assets/{{ t.og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ t.locale }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="icon" href="{{ t.root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ t.root }}assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ t.root }}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ t.root }}assets/site.css">
+<script type="application/ld+json">{{ jsonld }}</script>
+</head>
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{ t.home_href }}">{{ mark }}<span>True International</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{{ t.menu }}</button>
+    <nav id="nav" class="nav" aria-label="{{ t.nav_label }}">
+      {% for href, label in t.nav %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
+      <a class="lang" href="{{ t.alt_href }}" hreflang="{{ t.alt_lang }}" lang="{{ t.alt_lang }}">{{ t.alt_label }}</a>
+      <a class="btn btn-amber btn-sm" href="#cotizar">{{ t.cta_quote }}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-copy">
+      <h1>{{ t.hero_h1 }}</h1>
+      <div class="hero-row">
+        <p class="lead">{{ t.hero_lead }}</p>
+        <div class="hero-act">
+          <div class="actions">
+            <a class="btn btn-amber" href="#cotizar">{{ t.cta_quote }}</a>
+            <a class="btn btn-ghost" href="#como">{{ t.cta_how }}</a>
+          </div>
+          <p class="note">{{ t.hero_note }}</p>
+        </div>
+      </div>
+    </div>
+    <figure class="lineup">
+      {{ lineup }}
+      <figcaption class="lineup-labels" aria-hidden="true">
+        {% for label in t.lineup_labels %}<span style="left:{{ lineup_x[loop.index0] }}%">{{ label }}</span>{% endfor %}
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="band" id="solucion">
+    <div class="wrap">
+      <h2 class="h2-wide">{{ t.sol_h2 }}</h2>
+      <div class="compare">
+        <div class="cmp">
+          <p class="cmp-label">{{ t.sol_before_label }}</p>
+          <ol class="parts apart">{% for p in t.sol_parts %}<li>{{ p }}</li>{% endfor %}</ol>
+          <p class="cmp-note">{{ t.sol_before_note }}</p>
+        </div>
+        <div class="cmp">
+          <p class="cmp-label">{{ t.sol_after_label }}</p>
+          <ol class="parts joined">{% for p in t.sol_parts %}<li>{{ p }}</li>{% endfor %}</ol>
+          <p class="cmp-note strong">{{ t.sol_after_note }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="como">
+    <div class="wrap">
+      <h2 class="h2-wide">{{ t.how_h2 }}</h2>
+      <ol class="route">
+        {% for s in t.steps %}<li class="stop{% if s.key %} key{% endif %}"><span class="num">{{ loop.index }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></li>
+        {% endfor %}
+      </ol>
+      <p class="route-note"><span class="swatch" aria-hidden="true"></span>{{ t.steps_note }}</p>
+    </div>
+  </section>
+
+  <section class="band" id="servicios">
+    <div class="wrap">
+      <h2>{{ t.svc_h2 }}</h2>
+      <div class="svc four">
+        {% for s in t.services %}<article>{{ icons[s.icon] }}<h3>{{ s.t }}</h3><p>{{ s.d }}</p></article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="especial">
+    <div class="wrap">
+      <h2>{{ t.spc_h2 }}</h2>
+      <div class="svc three">
+        {% for s in t.special %}<article>{{ icons[s.icon] }}<h3>{{ s.t }}</h3><p>{{ s.d }}</p></article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="compras">
+    <div class="wrap buy-wrap">
+      <div class="buy-head">
+        <h2>{{ t.buy_h2 }}</h2>
+        <p class="sub">{{ t.buy_lead }}</p>
+      </div>
+      <ul class="buy">
+        {% for b in t.buy %}<li><span class="origin">{{ b.o }}</span><h3>{{ b.t }}</h3><p>{{ b.d }}</p></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band navy" id="red">
+    <div class="wrap">
+      <h2>{{ t.net_h2 }}</h2>
+      <div class="map">
+        {{ map }}
+        {% for n in nodes %}<span class="pin {{ n.kind }} at-{{ n.id }}" style="left:{{ n.px }}%;top:{{ n.py }}%" aria-hidden="true">{{ t.places[n.id].city }}</span>{% endfor %}
+      </div>
+      <div class="offices">
+        <div>
+          <h3>{{ t.net_offices }}</h3>
+          <ul>
+            {% for id in office_order %}<li><span class="city">{{ t.places[id].city }}{% if id == 'miami' %}<span class="tag">{{ t.hq }}</span>{% endif %}</span><span class="role">{{ t.places[id].role }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3>{{ t.net_agents }}</h3>
+          <ul>
+            {% for id in agent_order %}<li><span class="city">{{ t.places[id].city }}</span><span class="role">{{ t.places[id].role }}</span></li>
+            {% endfor %}
+          </ul>
+          <p class="more">{{ t.net_more }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="liderazgo">
+    <div class="wrap lead-wrap">
+      <h2>{{ t.lead_h2 }}</h2>
+      <div class="person">
+        <p class="who"><strong>{{ t.lead_name }}</strong><span>{{ t.lead_role }}</span></p>
+        {% for p in t.lead_p %}<p>{{ p }}</p>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="band amber" id="cotizar">
+    <div class="wrap quote">
+      <div class="quote-head">
+        <h2>{{ t.q_h2 }}</h2>
+        <p class="sub">{{ t.q_lead }}</p>
+        <div class="direct">
+          <p>{{ t.direct }}</p>
+          <p><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+          <p><a href="tel:{{ c.phone_href }}">{{ c.phone }}</a></p>
+          <p>{{ t.location }}</p>
+        </div>
+      </div>
+      <form class="qform" id="qform" name="cotizacion" method="POST" action="{{ t.thanks_path }}" data-netlify="true" netlify-honeypot="empresa_web" data-email="{{ c.email }}" data-mail-subject="{{ t.form.mail_subject }}" data-sending="{{ t.form.sending }}" data-ok="{{ t.form.ok }}" data-copied="{{ t.form.copied }}">
+        <input type="hidden" name="subject" value="{{ t.form.subject }}">
+        <input type="hidden" name="idioma" value="{{ t.lang }}">
+        <p class="hp"><label>{{ t.form.honeypot }} <input name="empresa_web" tabindex="-1" autocomplete="off"></label></p>
+        <div class="f2">
+          <label for="f-name">{{ t.form.name }}<input id="f-name" name="nombre" autocomplete="name" required></label>
+          <label for="f-company">{{ t.form.company }}<input id="f-company" name="empresa" autocomplete="organization" required></label>
+        </div>
+        <div class="f2">
+          <label for="f-email">{{ t.form.email }}<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="f-phone">{{ t.form.phone }}<input id="f-phone" name="telefono" type="tel" autocomplete="tel"></label>
+        </div>
+        <label for="f-need">{{ t.form.need }}<textarea id="f-need" name="necesidad" rows="3" placeholder="{{ t.form.need_ph }}" required></textarea></label>
+        <div class="f2">
+          <label for="f-origin">{{ t.form.origin }}<input id="f-origin" name="origen" placeholder="{{ t.form.origin_ph }}"></label>
+          <label for="f-dest">{{ t.form.destination }}<input id="f-dest" name="destino" placeholder="{{ t.form.destination_ph }}" required></label>
+        </div>
+        <div class="f2">
+          <label for="f-volume">{{ t.form.volume }}<select id="f-volume" name="volumen">{% for o in t.form.volume_opts %}<option>{{ o }}</option>{% endfor %}</select></label>
+          <label for="f-deadline">{{ t.form.deadline }}<input id="f-deadline" name="plazo" placeholder="{{ t.form.deadline_ph }}"></label>
+        </div>
+        <button class="btn btn-navy" type="submit">{{ t.form.submit }}</button>
+        <p class="privacy">{{ t.form.privacy }}</p>
+        <div class="fstatus" role="status" aria-live="polite"></div>
+        <div class="ffallback" hidden>
+          <p>{{ t.form.fallback }} <strong>{{ c.email }}</strong></p>
+          <div class="actions">
+            <a class="btn btn-navy btn-sm" data-mail href="mailto:{{ c.email }}">{{ t.form.mail_btn }}</a>
+            <button class="btn btn-line btn-sm" type="button" data-copy>{{ t.form.copy_btn }}</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="{{ t.home_href }}">{{ mark }}<span>True International</span></a>
+      <p class="foot-line">{{ t.hero_h1 }}</p>
+    </div>
+    <div>
+      <h2>{{ t.footer_offices }}</h2>
+      <p>{% for id in office_order %}{{ t.places[id].city }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      <p class="muted">{{ t.net_agents }}: {% for id in agent_order %}{{ t.places[id].city }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    </div>
+    <div>
+      <h2>{{ t.footer_contact }}</h2>
+      <p><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+      <p><a href="tel:{{ c.phone_href }}">{{ c.phone }}</a></p>
+      <p><a href="{{ t.alt_href }}" hreflang="{{ t.alt_lang }}" lang="{{ t.alt_lang }}">{{ t.alt_label }}</a></p>
+    </div>
+  </div>
+  <div class="wrap"><p class="rights">{{ t.rights }}</p></div>
+</footer>
+<script src="{{ t.root }}assets/site.js" defer></script>
+</body>
+</html>
